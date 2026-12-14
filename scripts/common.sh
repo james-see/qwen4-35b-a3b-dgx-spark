@@ -20,5 +20,5 @@ copy_env() {
 protect_route() {
   # Resolve the settings upstream will use, including shell overrides.
   (cd "$RECIPE_DIR"; source scripts/config.sh
-   [[ "$HOST" == 127.0.0.1 && "$PORT" == 8002 && "$CONTAINER_NAME" == james-see-qwen4-a3b && "$SERVED_NAME" == qwen4-35b-a3b && "$CYBER" == 0 && "$MODEL_PRECISION" == fp8 && -z "$MODEL_ID$MODEL_DIR" ]]) || fail 'Keep the test route at 127.0.0.1:8002, container james-see-qwen4-a3b, model qwen4-35b-a3b, official FP8 checkpoint only (no CYBER, MODEL_ID or MODEL_DIR overrides).'
+   [[ "$HOST" == 127.0.0.1 && "$PORT" == 8002 && "$CONTAINER_NAME" == james-see-qwen4-a3b && "$SERVED_NAME" == qwen4-35b-a3b && "$CYBER" == 0 && "$MODEL_PRECISION" == fp8 && "$MODEL_ID" == "$MODEL_REPO" && -z "$MODEL_DIR" ]]) || fail 'Keep the test route at 127.0.0.1:8002, container james-see-qwen4-a3b, model qwen4-35b-a3b, official FP8 checkpoint only (no CYBER, MODEL_ID or MODEL_DIR overrides).'
 }
