@@ -13,5 +13,11 @@ check_recipe
 copy_env
 [[ ${1:-} != --checkout-only ]] || exit 0
 protect_route
+export PATH="$HOME/.local/bin:$PATH"
+command -v hf >/dev/null || fail 'The hf CLI is required (python -m pip install huggingface_hub).'
+# Resumable downloads at pinned revisions; xet breaks on some gated hashes.
+export HF_HUB_DISABLE_XET=1
+hf download "$MODEL_REPO" --revision "$MODEL_REV" --max-workers 4
+hf download "$DRAFT_REPO" --revision "$DRAFT_REV" --max-workers 4
 cd "$RECIPE_DIR"
-exec ./scripts/prepare.sh "$@"
+exec ./scripts/rebuild.sh "$@"

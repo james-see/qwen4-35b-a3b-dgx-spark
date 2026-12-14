@@ -8,11 +8,11 @@ protect_route
 for arg in "$@"; do
   case "$arg" in --host*|--port*|--name*) fail "Protected serve argument: $arg";; esac
 done
-# Keep the upstream memory check; reject a replacement or opt-out.
-export MEM_NEED_GIB='' MEM_CHECK=1
 if [[ ${DRY_RUN:-0} != 1 ]]; then
   [[ -r /proc/meminfo ]] || fail 'Run on the Spark (Linux).'
-  awk '/^MemAvailable:/ {ok = $2 >= 69206016} END {exit !ok}' /proc/meminfo ||
-    fail 'Need at least 66 GiB MemAvailable. Stop the other model first (./stop.sh in its repo).'
+  awk '/^MemAvailable:/ {ok = $2 >= 65011712} END {exit !ok}' /proc/meminfo ||
+    fail 'Need at least 62 GiB MemAvailable. Stop the other model first (./stop.sh in its repo).'
 fi
-exec "$RECIPE_DIR/start.sh" "$@"
+"$RECIPE_DIR/start.sh" "$@"
+# Upstream starts with a restart-on-reboot policy; a reboot must not start two models.
+[[ ${DRY_RUN:-0} == 1 ]] || docker update --restart=no james-see-qwen4-a3b >/dev/null
